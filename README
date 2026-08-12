@@ -1,0 +1,96 @@
+# Inverting Amplifier using Verilog
+
+## Overview
+
+This project demonstrates a behavioral model of an inverting amplifier in Verilog.
+
+Since Verilog is a digital Hardware Description Language (HDL), it cannot directly simulate analog operational amplifiers. Therefore, this design models the mathematical relationship:
+
+    Vout = -Gain × Vin
+
+where
+
+Gain = 2
+
+Hence,
+
+    Vout = -2 × Vin
+
+---
+
+## Files
+
+- inverting_amplifier.v
+- tb_inverting_amplifier.v
+- README.md
+
+---
+
+## Inputs
+
+| Signal | Width | Description |
+|--------|-------|-------------|
+| vin | 8-bit signed | Input voltage |
+
+---
+
+## Outputs
+
+| Signal | Width | Description |
+|--------|-------|-------------|
+| vout | 9-bit signed | Amplified inverted output |
+
+---
+
+## Simulation
+
+Example:
+
+Vin = 10
+
+Output
+
+Vout = -20
+
+Example:
+
+Vin = -25
+
+Output
+
+Vout = 50
+
+---
+
+## Compilation (ModelSim)
+
+```
+vlog inverting_amplifier.v
+vlog tb_inverting_amplifier.v
+vsim tb_inverting_amplifier
+run -all
+```
+
+---
+
+## Expected Output
+
+```
+Vin    Vout
+0       0
+10     -20
+20     -40
+-10     20
+-25     50
+50    -100
+```
+
+---
+
+## Applications
+
+- Signal inversion
+- Analog behavioral modeling
+- Verification of arithmetic operations
+- Educational demonstration of amplifier gain
+-

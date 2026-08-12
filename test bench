@@ -1,0 +1,40 @@
+`timescale 1ns/1ps
+
+module tb_inverting_amplifier;
+
+reg signed [7:0] vin;
+wire signed [8:0] vout;
+
+// Instantiate DUT
+inverting_amplifier uut(
+    .vin(vin),
+    .vout(vout)
+);
+
+initial
+begin
+    $display("Time\tVin\tVout");
+    $monitor("%0t\t%d\t%d",$time,vin,vout);
+
+    vin = 0;
+    #10;
+
+    vin = 10;
+    #10;
+
+    vin = 20;
+    #10;
+
+    vin = -10;
+    #10;
+
+    vin = -25;
+    #10;
+
+    vin = 50;
+    #10;
+
+    $finish;
+end
+
+endmodule

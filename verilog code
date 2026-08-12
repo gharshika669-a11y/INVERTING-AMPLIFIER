@@ -1,0 +1,13 @@
+`timescale 1ns/1ps
+
+module inverting_amplifier(
+    input signed [7:0] vin,
+    output signed [8:0] vout
+);
+
+parameter GAIN = 2;
+
+// Behavioral model
+assign vout = -(GAIN * vin);
+
+endmodule
